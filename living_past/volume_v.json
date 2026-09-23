@@ -2,16 +2,16 @@
   "$meta": {
     "volume": "V",
     "title": "Late Cretaceous",
-    "status": "ROSTER LOCKED 2026-07-09 \u2014 tight terminal-Maastrichtian community; 0 temporal fails (tools/roster_audit.py). Factual fields locked; blurb/funFacts/references pending sourced fill (source-hunter / ref-curator).",
+    "status": "ROSTER LOCKED 2026-07-09 — tight terminal-Maastrichtian community; 0 temporal fails (tools/roster_audit.py). Factual fields locked; blurb/funFacts/references pending sourced fill (source-hunter / ref-curator).",
     "interval_Ma": [
       68.0,
       66.0
     ],
-    "interval_label": "Terminal Maastrichtian (~68\u201366 Ma), western North America \u2014 land & freshwater: Hell Creek / Lance Formation; sea: Fox Hills / retreating Western Interior Seaway & European Maastrichtian type area (Mosasaurus hoffmannii).",
+    "interval_label": "Terminal Maastrichtian (~68–66 Ma), western North America — land & freshwater: Hell Creek / Lance Formation; sea: Fox Hills / retreating Western Interior Seaway & European Maastrichtian type area (Mosasaurus hoffmannii).",
     "law_1_note": "Each organism's ageRange_Ma must overlap interval_Ma (SCOPE Law #1). Verified by tools/roster_audit.py.",
-    "schema": "SCOPE \u00a75. Factual fields filled where confident; blurb/funFacts/references left for sourced fill (do not fabricate \u2014 Law #4). `needsRefs:true` flags swapped-in taxa awaiting the ref pipeline. Glyph note: all `type` values map to the 7 locked glyphs; no birds/amphibians in V1 (avoids a glyph gap \u2014 candidates for a later volume).",
-    "roster_changes_2026-07-09": "Swapped 7 temporal fails + 2 tightenings for genuine terminal-Maastrichtian taxa: Pteranodon\u2192Dakotaraptor; Struthiomimus\u2192Ornithomimus; Dracorex renamed to Pachycephalosaurus (juvenile synonym); Deinosuchus\u2192Borealosuchus; Archelon\u2192Basilemys; Hesperornis\u2192Lepisosteus (gar); Ichthyornis\u2192Myledaphus (ray); Protostega\u2192Palaeosaniwa (monitor lizard); Elasmosaurus\u2192Prognathodon. Kept borderline Xiphactinus/Enchodus/Squalicorax/Baculites (ranges overlap 66 Ma); Inoceramus kept with a decline note.",
-    "stage": "Each organism carries stage.x (fraction of canvas width) and stage.plane. Placement is data, reviewable in this file exactly like the roster is \u2014 it is not derived by walking left to right from one x, which piled three animals into the same band (criticism #3, 2026-07-28). Plane definitions and their distance multipliers live in tools/place_on_backdrop.py."
+    "schema": "SCOPE §5. Factual fields filled where confident; blurb/funFacts/references left for sourced fill (do not fabricate — Law #4). `needsRefs:true` flags swapped-in taxa awaiting the ref pipeline. Glyph note: all `type` values map to the 7 locked glyphs; no birds/amphibians in V1 (avoids a glyph gap — candidates for a later volume).",
+    "roster_changes_2026-07-09": "Swapped 7 temporal fails + 2 tightenings for genuine terminal-Maastrichtian taxa: Pteranodon→Dakotaraptor; Struthiomimus→Ornithomimus; Dracorex renamed to Pachycephalosaurus (juvenile synonym); Deinosuchus→Borealosuchus; Archelon→Basilemys; Hesperornis→Lepisosteus (gar); Ichthyornis→Myledaphus (ray); Protostega→Palaeosaniwa (monitor lizard); Elasmosaurus→Prognathodon. Kept borderline Xiphactinus/Enchodus/Squalicorax/Baculites (ranges overlap 66 Ma); Inoceramus kept with a decline note.",
+    "stage": "Each organism carries stage.x (fraction of canvas width) and stage.plane. Placement is data, reviewable in this file exactly like the roster is — it is not derived by walking left to right from one x, which piled three animals into the same band (criticism #3, 2026-07-28). Plane definitions and their distance multipliers live in tools/place_on_backdrop.py."
   },
   "organisms": [
     {
@@ -52,9 +52,11 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.472,
-        "plane": "mid"
-      }
+        "x": 0.2,
+        "plane": "mid",
+        "spanM": 6.2
+      },
+      "stageNote": "2026-09-23: three-quarter plate (1.81:1), so spanM sizes it by body height (~3.2 m frill to foot) instead of the 8-9 m length. Moved 2026-09-23 from x .472 (lost in the bluff rocks, hazed to invisibility) to the open left plain beside the Ankylosaurus."
     },
     {
       "id": "CR03",
@@ -93,8 +95,10 @@
       "status": "roster",
       "stage": {
         "x": 0.078,
-        "plane": "mid"
-      }
+        "plane": "mid",
+        "spanM": 2.8
+      },
+      "stageNote": "2026-09-23 reshoot: three-quarter view, so the plate is foreshortened (1.57:1, a true profile is ~4:1). spanM sizes it by body height (~1.7 m + spike tops) instead of the 8 m length."
     },
     {
       "id": "CR05",
@@ -135,8 +139,10 @@
       "status": "roster",
       "stage": {
         "x": 0.545,
-        "plane": "air"
-      }
+        "plane": "air",
+        "spanM": 9.0
+      },
+      "stageNote": "2026-09-23: plate is a banking view with the near wing angled toward camera, so its visible width is ~9 m of the 10 m span."
     },
     {
       "id": "CR07",
@@ -317,7 +323,7 @@
       "scientificName": "Dinosaur egg clutch",
       "type": "land_animal",
       "size": "17 cm egg",
-      "diet": "\u2014",
+      "diet": "—",
       "ageRange_Ma": [
         72.0,
         66.0
@@ -429,7 +435,7 @@
       "confidence": "well_documented",
       "status": "roster",
       "needsRefs": true,
-      "swapReason": "replaces Hesperornis; Hell Creek gar \u2014 a 'still with us today' survivor for the web panel.",
+      "swapReason": "replaces Hesperornis; Hell Creek gar — a 'still with us today' survivor for the web panel.",
       "stage": {
         "x": 0.612,
         "plane": "shore"
@@ -596,9 +602,10 @@
       "needsRefs": true,
       "swapReason": "replaces Elasmosaurus (Campanian; Seaway retreated by 66 Ma); large durophagous Maastrichtian mosasaur, coexisted with Mosasaurus.",
       "stage": {
-        "x": 0.662,
-        "plane": "deep"
-      }
+        "x": 0.8,
+        "plane": "abyss"
+      },
+      "stageNote": "2026-09-23: abyss plane under the Mosasaurus. On `deep` at x .662 it sat at the coast edge, pale, with its snout touching the Mosasaurus's jaw; at x .662 on abyss it lands inside the shell window. Open dark water is x>.72."
     },
     {
       "id": "CR27",
@@ -657,9 +664,10 @@
       "confidence": "reasonable_inference",
       "status": "roster",
       "stage": {
-        "x": 0.948,
-        "plane": "deep"
-      }
+        "x": 0.925,
+        "plane": "abyss"
+      },
+      "stageNote": "2026-09-23: abyss plane. On `deep` at x .948 it was brighter than the water around it and its snout touched the Mosasaurus's tail tip."
     },
     {
       "id": "CR30",

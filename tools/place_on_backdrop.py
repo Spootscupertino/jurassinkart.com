@@ -128,7 +128,11 @@ def main(argv=None) -> int:
     for org, plane, fx, path in placed:
         mul, gy, anchor = PLANES[plane]
         iso = isolate(path)
-        width_m = parse_width_m(org.get("size", "")) or 1.0
+        # `stage.spanM` is what a plate's visible width actually spans, in metres. It exists for
+        # foreshortened views: the default assumes the plate is a true side profile whose width IS the
+        # animal's length, which turns a three-quarter-view Ankylosaurus into a 5 m tall animal.
+        width_m = float(org["stage"]["spanM"]) if (org.get("stage") or {}).get("spanM") \
+            else (parse_width_m(org.get("size", "")) or 1.0)
         tw = max(4, round(width_m * px_per_m * mul))
         th = max(1, round(iso.height * tw / iso.width))
         ax, ay = round(W * fx), round(H * gy)
