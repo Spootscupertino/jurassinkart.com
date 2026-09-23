@@ -31,7 +31,7 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.4,
+        "x": 0.445,
         "plane": "rise",
         "pose": "roars left at the herd"
       },
@@ -79,7 +79,7 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.335,
+        "x": 0.255,
         "plane": "fg",
         "y": 0.665,
         "mul": 1.093,
@@ -132,7 +132,7 @@
       "needsRefs": true,
       "swapReason": "replaces Pteranodon (86 Ma, out of interval); large feathered Hell Creek dromaeosaur.",
       "stage": {
-        "x": 0.425,
+        "x": 0.455,
         "plane": "fg",
         "y": 0.69,
         "mul": 1.186,
@@ -157,7 +157,7 @@
       "confidence": "reasonable_inference",
       "status": "roster",
       "stage": {
-        "x": 0.635,
+        "x": 0.665,
         "plane": "air",
         "spanM": 9.0,
         "rot": 10,

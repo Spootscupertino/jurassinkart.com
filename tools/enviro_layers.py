@@ -50,7 +50,7 @@ def cast_shadow(alpha, direction, strength, size_px):
     canvas = np.zeros((h + 4, w + 2 * pad), np.float32); canvas[:h, pad:pad + w] = alpha
     Hc, Wc = canvas.shape
     bottom = h - 1
-    k, sq = 2.3, min(0.28, 70.0 / max(h, 1))       # long and low: depth on the ground is capped, or a big animal throws a tall smear up the picture                       # shear (shadow length per unit height) and vertical squash onto the ground plane
+    k, sq = 1.0, min(0.28, 70.0 / max(h, 1))       # long and low: depth on the ground is capped, or a big animal throws a tall smear up the picture                       # shear (shadow length per unit height) and vertical squash onto the ground plane
     inv = 1.0 / sq
     d = float(direction)
     # output(x',y') samples input(x,y): x = x' - d*k*inv*(bottom-y') ... (shadow leans along `d`), y = bottom - inv*(bottom-y')

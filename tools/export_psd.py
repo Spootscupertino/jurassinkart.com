@@ -48,17 +48,26 @@ def main() -> int:
         psd.append(layer)
         return layer
 
+    BM = dict(multiply=BlendMode.MULTIPLY, screen=BlendMode.SCREEN, normal=BlendMode.NORMAL)
+    env = m.get("env", [])
     add(Image.open(src / "backdrop.png"), f"BACKDROP · {m['backdrop']}", 0, 0)
+    # ORDER MATTERS: every cast shadow lies on the GROUND, so all of them go directly above the backdrop and below every
+    # animal — otherwise the rex's shadow is multiplied across the Edmontosaurus standing in front of it.
+    for v in env:
+        if v["name"].endswith("cast shadow"):
+            add(Image.open(src / v["file"]), v["name"], v["x"], v["y"], blend=BM[v["blend"]])
     for e in m["layers"]:
         if e.get("shadow"):
             add(Image.open(src / e["shadow"]), f"{e['id']} shadow (contact)", e["shadow_x"], e["shadow_y"],
                 blend=BlendMode.MULTIPLY)
+    for e in m["layers"]:
         where = f"{e['plane']} · {e['metres']:g} m · {e['px_wide']} px" + (" · 8x window" if e["magnified"] else "")
         hint = f" · would add: {e['treatment']}" if e["treatment"] != "none" else ""
         add(Image.open(src / e["file"]), f"{e['id']} {e['name']} · {where}{hint}", e["x"], e["y"])
-    BM = dict(multiply=BlendMode.MULTIPLY, screen=BlendMode.SCREEN, normal=BlendMode.NORMAL)
-    for v in m.get("env", []):
-        add(Image.open(src / v["file"]), v["name"], v["x"], v["y"], blend=BM[v["blend"]])
+        # light on the animal (rim, dust, caustics, bubbles) sits directly above the animal it belongs to
+        for v in env:
+            if v["id"] == e["id"] and not v["name"].endswith("cast shadow"):
+                add(Image.open(src / v["file"]), v["name"], v["x"], v["y"], blend=BM[v["blend"]])
     add(Image.open(src / "reference_composite.png"), "REFERENCE code composite (hidden)", 0, 0, visible=False)
     psd.save(out)
     print(f"wrote {out}  ({len(m['layers'])} organisms, {len(psd)} layers, {W}x{H})")
