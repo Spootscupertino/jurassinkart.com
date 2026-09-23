@@ -1,4 +1,4 @@
-// The Living Past — Photoshop blending pass 2 (2026-09-23), run against LivingPast_VolV_layers.psd.
+// The Living Past — Photoshop blending pass 3 (2026-09-23), run against LivingPast_VolV_layers.psd.
 // Eric: "start really placing the animals and blending them in with photoshop." The layered PSD hands
 // over UNTINTED cutouts; this pass seats each one in its light by eye-tuned adjustments, per group:
 //   sea   -> cool cyan-blue colour balance + lowered brightness, darker the deeper it hangs; depth softens
@@ -8,7 +8,7 @@
 // always start from the untouched layered export so a re-run never stacks adjustments on adjustments
 while (app.documents.length) app.activeDocument.close(SaveOptions.DONOTSAVECHANGES);
 var doc = app.open(new File("/Users/ericeldridge/dino_art/living_past/plates/LivingPast_VolV_layers.psd"));
-function find(id){ for (var i = 0; i < doc.artLayers.length; i++) if (doc.artLayers[i].name.indexOf(id + " ") === 0 && doc.artLayers[i].name.indexOf("shadow") < 0) return doc.artLayers[i]; return null; }
+function find(id){ for (var i = 0; i < doc.artLayers.length; i++) if (doc.artLayers[i].name.indexOf(id + " ") === 0 && doc.artLayers[i].name.indexOf(" · ") > 0) return doc.artLayers[i]; return null; }
 function pick(l){ doc.activeLayer = l; return l; }
 var log = [];
 // bright = brightness delta, con = contrast delta, cb = [shadows],[mids],[highs] (R/G/B-ish), blur = px
@@ -56,9 +56,9 @@ for (var id in P) {
 }
 // hyphae are translucent: screen them onto the roots instead of pasting a cutout
 var f = find("CR16"); if (f) { f.blendMode = BlendMode.SCREEN; f.opacity = 85; }
-var out = new File("/Users/ericeldridge/dino_art/living_past/plates/LivingPast_VolV_blend_v2.psd");
+var out = new File("/Users/ericeldridge/dino_art/living_past/plates/LivingPast_VolV_blend_v3.psd");
 doc.saveAs(out, new PhotoshopSaveOptions(), true);
-var png = new File("/Users/ericeldridge/dino_art/living_past/plates/_blend_v2_flat.png");
+var png = new File("/Users/ericeldridge/dino_art/living_past/plates/_blend_v3_flat.png");
 // flatten a duplicate for the preview, never the working doc
 var dup = doc.duplicate("preview");
 for (var i = dup.artLayers.length - 1; i >= 0; i--) if (dup.artLayers[i].name.indexOf("REFERENCE") === 0) dup.artLayers[i].visible = false;

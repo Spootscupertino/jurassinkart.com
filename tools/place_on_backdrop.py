@@ -68,22 +68,31 @@ PLANES = {
     # ~138 px, the 4 cm cicada nymph ~185 px and a curled 10 cm earthworm ~200 px: one uniform,
     # declared magnification for the whole log window, so the four stay honest against EACH OTHER and
     # the key can print every true size (Law #2).
-    "macro": (100.0, 0.830, "centre"),
+    "macro": (150.0, 0.830, "centre"),
     # The shoreline window (backdrop_v9, MACRO_WINS window 3). It magnifies the river margin at x .57-.69
     # by 8x, and declares it exactly as `macro` does: the base scale is the `far` ground curve
     # (0.30 x 46.15 px/m = 13.8 px/m, because that is where the coastline it looks at sits), and
     # 8 x 0.30 = 2.4. `y` is the sand line inside the window, so "ground" animals stand on the sand.
     # A 2 m gar is then 220 px in a 345 px window; the 4 m crocodile is too big for it, which is
     # honest: it stays outside on the flats, at 55 px, as the wide view of the same place.
-    "shorewin": (2.40, 0.700, "ground"),
+    "shorewin": (3.00, 0.700, "ground"),
     # the same 8x lens, for animals IN the lapping water at the window's upper half rather than
     # standing on the sand — a gar hovers, so it is centred, not grounded
-    "shorewat": (2.40, 0.570, "centre"),
+    "shorewat": (3.00, 0.570, "centre"),
     # The burrow window (backdrop_v10, MACRO_WINS window 4), a declared 6x: Didelphodon (1 m with tail)
     # comes out ~277 px in a ~450 px chamber, the 7-egg ring ~220 px, Cimolestes ~55 px. 8x was
     # tried on paper and does not fit — the chamber is ~450 px wide and holds three things. `y` is the
     # lit chamber floor (measured on the plate at ~.915).
-    "burrow": (6.00, 0.915, "ground"),
+    "burrow": (7.50, 0.915, "ground"),
+}
+# SCALE GROUPS (Eric, 2026-09-23: "each group of animals is scaled to each other ... the bugs can be huge cuz
+# they all are the same size"). Every scene is its own scale world: sizes are true WITHIN a group and the
+# group as a whole is scaled to make the scene read. This is the one place those group factors live.
+GROUP_MUL = {
+    **{i: 1.28 for i in ("CR01", "CR02", "CR03", "CR04", "CR05", "CR07", "CR08", "CR22")},   # the land tableau
+    "CR06": 2.1,                                                            # the pterosaur, alone in the sky
+    **{i: 2.3 for i in ("CR24", "CR27", "CR28", "CR30")},                   # the sunlit-water fish and cephalopods
+    **{i: 3.2 for i in ("CR31", "CR32")},                                   # the seafloor pair
 }
 MACRO_PLANES = {"macro", "shorewin", "shorewat", "burrow"}
 # the reference animal spans this fraction of canvas width on the FOREGROUND plane
@@ -165,7 +174,7 @@ def main(argv=None) -> int:
         # animal's length, which turns a three-quarter-view Ankylosaurus into a 5 m tall animal.
         width_m = float(org["stage"]["spanM"]) if (org.get("stage") or {}).get("spanM") \
             else (parse_width_m(org.get("size", "")) or 1.0)
-        tw = max(4, round(width_m * px_per_m * mul))
+        tw = max(4, round(width_m * px_per_m * mul * GROUP_MUL.get(org['id'], 1.0)))
         th = max(1, round(iso.height * tw / iso.width))
         # `stage.y` overrides the plane's y for one organism — two animals sharing a window plane
         # (a gar and a champsosaur, both in the same shallows) need different depths in it.

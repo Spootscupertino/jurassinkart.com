@@ -56,6 +56,9 @@ def main() -> int:
         where = f"{e['plane']} · {e['metres']:g} m · {e['px_wide']} px" + (" · 8x window" if e["magnified"] else "")
         hint = f" · would add: {e['treatment']}" if e["treatment"] != "none" else ""
         add(Image.open(src / e["file"]), f"{e['id']} {e['name']} · {where}{hint}", e["x"], e["y"])
+    BM = dict(multiply=BlendMode.MULTIPLY, screen=BlendMode.SCREEN, normal=BlendMode.NORMAL)
+    for v in m.get("env", []):
+        add(Image.open(src / v["file"]), v["name"], v["x"], v["y"], blend=BM[v["blend"]])
     add(Image.open(src / "reference_composite.png"), "REFERENCE code composite (hidden)", 0, 0, visible=False)
     psd.save(out)
     print(f"wrote {out}  ({len(m['layers'])} organisms, {len(psd)} layers, {W}x{H})")

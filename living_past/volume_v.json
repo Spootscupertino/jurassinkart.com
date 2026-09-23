@@ -31,7 +31,7 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.37,
+        "x": 0.4,
         "plane": "rise"
       },
       "stageNote": "Eric 2026-07-29: centre, on the high point. The rocky bluff crest measures y 0.435; see the `rise` plane in place_on_backdrop.py for why elevated ground needs its own multiplier instead of the flat-ground curve."
@@ -52,7 +52,7 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.2,
+        "x": 0.135,
         "plane": "mid",
         "spanM": 6.2
       },
@@ -74,7 +74,7 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.332,
+        "x": 0.265,
         "plane": "mid"
       }
     },
@@ -94,7 +94,7 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.078,
+        "x": 0.048,
         "plane": "mid",
         "spanM": 2.8
       },
@@ -118,7 +118,7 @@
       "needsRefs": true,
       "swapReason": "replaces Pteranodon (86 Ma, out of interval); large feathered Hell Creek dromaeosaur.",
       "stage": {
-        "x": 0.258,
+        "x": 0.3,
         "plane": "fg"
       }
     },
@@ -138,7 +138,7 @@
       "confidence": "reasonable_inference",
       "status": "roster",
       "stage": {
-        "x": 0.545,
+        "x": 0.635,
         "plane": "air",
         "spanM": 9.0
       },
@@ -162,7 +162,7 @@
       "needsRefs": true,
       "swapReason": "replaces Struthiomimus (Campanian); the Hell Creek ornithomimid.",
       "stage": {
-        "x": 0.262,
+        "x": 0.222,
         "plane": "far"
       },
       "stageNote": "2026-09-23: moved from x .402 — on the far plane that is directly under the rex's foot and behind the Edmontosaurus's tail. Open ground between the Triceratops and the Edmontosaurus."
@@ -184,7 +184,7 @@
       "status": "roster",
       "notes": "'Dracorex' and 'Stygimoloch' are now regarded as juveniles of this taxon.",
       "stage": {
-        "x": 0.135,
+        "x": 0.165,
         "plane": "far"
       },
       "stageNote": "2026-09-23: moved from x .196 — on the far plane it sat directly behind the Triceratops (x .20, mid) and read as riding its back."
@@ -250,9 +250,9 @@
       "pose": "a plump C-curved pale grub lying on its side, three-quarter view, body segments, head capsule and three pairs of small thoracic legs clearly shown",
       "surface": "cleanly detailed soft translucent cuticle and segmentation",
       "stage": {
-        "x": 0.062,
+        "x": 0.037,
         "plane": "macro",
-        "y": 0.8,
+        "y": 0.735,
         "spanM": 0.021
       },
       "stageNote": "2026-09-23: log window, 100x. A C-curled grub: its plate width is ~70% of its straightened 3 cm length, so spanM is 2.1 cm."
@@ -274,9 +274,9 @@
       "status": "roster",
       "pose": "full lateral profile, all six legs planted, elbowed antennae, narrow waist and petiole clearly shown, mandibles visible",
       "stage": {
-        "x": 0.15,
+        "x": 0.165,
         "plane": "macro",
-        "y": 0.875
+        "y": 0.905
       },
       "stageNote": "2026-09-23: log window, 100x (1 cm -> ~46 px), the smallest thing in it and the honest ratio: a quarter the length of the cicada nymph. Pure profile, so no spanM."
     },
@@ -300,9 +300,9 @@
       "surface": "cleanly detailed moist ringed cuticle",
       "ar": "3:2",
       "stage": {
-        "x": 0.105,
+        "x": 0.095,
         "plane": "macro",
-        "y": 0.885,
+        "y": 0.895,
         "spanM": 0.043
       },
       "stageNote": "2026-09-23: log window, 100x. The plate is a figure-8 loop, so its visible width is ~43% of the worm's 10 cm length (path length estimated from mask area / thickness), i.e. a 4.3 cm span."
@@ -324,9 +324,9 @@
       "status": "roster",
       "pose": "a stout pale burrowing nymph in three-quarter view, enlarged raptorial digging forelegs and stubby wing buds clearly shown",
       "stage": {
-        "x": 0.118,
+        "x": 0.135,
         "plane": "macro",
-        "y": 0.795
+        "y": 0.745
       },
       "stageNote": "2026-09-23: log window, 100x (4 cm -> ~185 px). Pure profile, so no spanM."
     },
@@ -542,9 +542,9 @@
       "needsRefs": true,
       "swapReason": "replaces Protostega (Campanian); large Hell Creek monitor-grade lizard, shore predator.",
       "stage": {
-        "x": 0.15,
+        "x": 0.115,
         "plane": "fg",
-        "y": 0.585
+        "y": 0.6
       },
       "stageNote": "2026-09-23: moved from the rocky bluff slope (x .452, where a 138 px pale animal disappears) to the open left plain, foreground. The dossier calls it a terrestrial shoreline visitor, so the plain is equally supportable and keeps its feet on flat ground."
     },
