@@ -1,142 +1,114 @@
-# The Living Past — Next Session Launch Prompt (updated 2026-07-29, evening)
+# The Living Past — Next Session Launch Prompt (updated 2026-09-23)
 
-> Paste the block below into a fresh session.
-
----
-
-Vol V. Plate of record is **`plates/backdrop_v8.png`**; the cast state is
-**`plates/_scene_cast.png`** (= `_scene_live.png`, 4 of 32 placed). Read *Status — backdrop_v8*
-below, then `PLATE_ASSEMBLY.md`. Serve the poster (`.claude/launch.json` → `living-past-static`,
-port 4599) and open **`poster_mockup_live.html?only=1`** for the poster with type, and
-**`plate_viewer.html`** for the bare plate — hold SPACE to A/B the cast off.
-
-**Work the way that works.** Eric creates images in MJ, Claude reads the grid in the in-app browser
-and argues the pick, Eric drops the file, Claude rebuilds and re-tunes. One thing at a time.
-
-**Show the result.** Eric, 2026-07-29: *"from now on when you make adjustments you have to show me
-the updated results so i know where we are."* Every render-affecting change gets an image put in
-front of him — a crop of the change plus a step-back. Never a text-only report.
-
-**Do not print.** *"no reason to print if it doesnt look right on the computer."*
+> Paste the block under **The prompt** into a fresh session.
 
 ---
 
-## State
+## The prompt
+
+Vol V, The Living Past. **32 of 32 organisms have a cutout and a place; the poster is bare bones and now needs to be
+made meticulous.** Read *Where we are* below, then `PLATE_ASSEMBLY.md`. Serve the poster (`.claude/launch.json` →
+`living-past-static`, port 4599) and open **`poster_mockup_live.html?only=1&blend=1`** (the Photoshop-blended scene;
+drop `blend=1` for the plain code composite; **press N** to hide the callout numerals).
+
+**Eric's verdict, 2026-09-23:** *"we have the bare bones but now we are at the point to be meticulous, because this is
+what will make the poster visually compelling. Each group needs to be its own balanced scene."* And: *"realistically
+we are going to have to re-do some animals in MJ to make them feel like they are part of the scene."* Earlier the same
+day: animals were "a 2/10 — jumbled together, no reality feel", "all the animals need to be bigger", "the animals
+around the rex need to shine like him". The T. rex is the quality bar. Everything else is measured against him.
+
+**Work the way that works.** Eric fires MJ; Claude loads the prompt into the box (`form_input`), reads the grid in the
+in-app browser, argues the pick, downloads through **Claude in Chrome** (`fetch(cdn.midjourney.com/<job>/0_<i>.png)`),
+measures margin on the RAW plate (`tools/_rawmargin.py`), knocks out with `tools/ps_isolate.py`, places, **shows the
+result as an image every time** (crop + step-back), and commits. One thing at a time. Do not print.
+
+**The unit of work is now the SCENE, not the organism.** Each scene is its own scale world (`GROUP_MUL` in
+`tools/place_on_backdrop.py`): sizes are true *within* a scene and the scene is scaled to read. Take them one at a time,
+finish one before starting the next:
+
+1. **The land tableau** (rex, Edmontosaurus, Triceratops, Ankylosaurus, Pachycephalosaurus, Ornithomimus, Dakotaraptor,
+   Palaeosaniwa) — first, because it is the hero and the most broken.
+2. **The sea** (Mosasaurus, Prognathodon, Crow shark, Xiphactinus, Enchodus, Baculites, belemnite, Inoceramus, crinoid).
+3. **The three windows** — log (bugs, 150x), river margin (10x), burrow (7.5x) — each a small diorama of its own.
+4. **The sky** (Quetzalcoatlus) and the volcano corner.
+
+For each scene: decide the *story* (who is looking at whom, who is fleeing, who is hunting), the *depth layout*, and
+the *light*; **list every animal whose current cutout cannot serve that story and re-shoot it in MJ** (a new angle, a
+new pose, a proper 3/4 view, a lower camera). Flip and tilt (`stage.flip`, `stage.rot`) can only rotate a pose that
+already exists — they cannot change a posture.
+
+---
+
+## Where we are
 
 | | state |
 |---|---|
-| Plate | `backdrop_v8.png` — volcano monster, borderless glass windows, zoned ocean |
-| Cast | **4 of 32**: CR01 rex (`rise`), CR03 Edmontosaurus, CR04 Ankylosaurus (`mid`), CR25 Mosasaurus (`deep`) |
-| Windows | 4, all borderless: log cavity, Inoceramus shell bed at the strata/ocean contact, ash-fall, magma vent |
-| Ocean | zoned by exponential extinction + a step at each SCOPE boundary; floor 14.5 → 8.1 |
-| Front band | 4 micro plates — log, moss, puddle, mushrooms. Fern crozier + bark crevice still unshot |
-| Research | 32 content records + 32 dossiers, all tracked |
-| Encyclopedia | **32 pages live** in `pages/` from one template — `python3 tools/build_organism_pages.py` |
-| Rank | ~8/10 (Eric, "i like where all this is at") |
+| Plate | `plates/backdrop_v11.png` — v10 + the **volcano moved into the back-left corner** (X −0.035, W .27; ash and magma windows follow) |
+| Windows | **six** glass windows: log, burrow, river margin, shell, ash, magma |
+| Cast | **32 of 32** placed (`plates/organisms/CR##_*_isolated.png`, staging in `volume_v.json`) |
+| Scene image | `plates/_scene_cast.png` = `_scene_live.png` (code composite); `plates/_blend_v3_flat.png` (Photoshop-blended) |
+| Layered PSD | `plates/LivingPast_VolV_layers.psd` — backdrop, ground shadows, 32 organism layers each with its own rim/dust/caustics/bubbles, hidden reference (not in git; regenerate) |
+| Annotation layer | 32 circled brass numerals + a "Sense of scale" key (17 m Mosasaurus beside a 1.8 m person) + a Law #2 key naming every magnified window |
+| Encyclopedia | 32 pages, `python3 tools/build_organism_pages.py` |
+| Rank | Eric: rex is right; the rest ~2/10 → "better!" after scale groups, still "jumbled, no reality feel" |
 
-## The loop, per organism
+### The pipeline (all committed)
 
-Eric, 2026-07-29: *"as we do it one by one we will put them in their respective pages."* So each
-organism is finished across all outputs before the next one starts — build the atom, not the molecule
-(SCOPE §10):
+- `tools/lp_organism_prompt.py CR##` → MJ prompt. `tools/lp_plate_prompt.py <slot>` → back-plate prompts.
+- **Editor outpaint trick:** open the tile → **Open Editor** → drag **Scale** to ~70% → put a fill prompt in the box →
+  **Submit edit**. It extends a clipped plate's margins. **After an edit, navigate back to `/imagine` before loading the next
+  prompt** — filling the box on an `/edit/` page re-runs the edit on the old image (cost us a wasted grid).
+- `tools/_cast.sh` re-places everything; `tools/export_psd.sh` writes the layered PSD (**it closes Photoshop's open docs
+  first** — rewriting an open PSD raises a modal "disk copy changed" dialog that silently blocks every later script) and
+  `annotations.json`; `tools/enviro_layers.py` makes the shadow/rim/dust/caustics/bubbles layers;
+  `tools/ps_blend_pass.jsx` is the Photoshop grade (**always reopens the untouched layered file, so passes never stack**).
+  Run it detached: `osascript -e 'with timeout of 900 seconds … do javascript file …'`, then poll for the flat PNG.
+- Per-organism `stage` keys in `volume_v.json`: `x`, `y`, `plane`, `mul` (perspective — follows the ground line),
+  `spanM` (visible width in metres, for 3/4 or curled plates), `flip`, `rot`, `pose`.
 
-1. Eric fires the prompt in MJ (`python3 tools/lp_organism_prompt.py CR##`); Claude reads the grid in
-   the in-app browser and argues the pick.
-2. Knockout: `python3 tools/ps_isolate.py working/mj_pull/CR##_name.png` (Photoshop Select Subject,
-   ~2 s, removes the floor plane that flood fill cannot reach).
-3. **Check the knockout touches no frame edge.** A truncated plate silently corrupts scale — see CR04.
-4. Place: `python3 tools/place_on_backdrop.py CR##:living_past/plates/organisms/CR##_isolated.png …`
-5. Rebuild its page: `python3 tools/build_organism_pages.py CR##`
-6. Show Eric the result — crop plus step-back.
+### Traps learned this session
 
-## The queue, in order
+- **Isolated cutouts are pre-trimmed**, so their bbox always touches the edges. Measure clipping on the RAW plate.
+- **A 3/4-view plate is not its own length.** Size it by `spanM`, never by the roster length (a 3/4 Ankylosaurus was 5 m tall).
+- **A lined-up herd reads as jumbled.** Scale must follow where an animal stands: `mul = f(y)` (far .30 @ y .452 → fg 1.0 @ y .64).
+- **The `shelf` plane's y (.30) is the sea SURFACE line**, so every shelf animal takes an explicit `stage.y`.
+- **Shadows lie on the ground**: they must be ordered *below every animal* in the PSD, or the rex's shadow multiplies across
+  the animal in front of it. Shear > ~1.2 turns them into black streaks.
+- **Big animals need big, slow caustics**, or a Mosasaurus gets a scale-pattern net.
+- **MJ ignores "central 60% of the frame"** and `--no spikes`; describe what you want positively, fix framing with the editor.
+- **`ps_isolate` drops soft material** (the nest lost its soil; hyphae are translucent). Photoshop should Screen the hyphae.
+- **The scene box crops ~4.7% off each side** (`object-fit: cover`, plate is wider than the box). Decide: rebuild the box or accept.
 
-1. **CR04 Ankylosaurus must be reshot.** Not an art note — a scale corruption. Its tail is
-   truncated at the source frame edge, and `place_on_backdrop` sets on-canvas width to the animal's
-   *true* length, so a head-to-mid-tail plate gets stretched to fill 8 m and renders oversized with
-   wrong proportions. It also has no tail club and wears nodosaur-style conical spikes;
-   *A. magniventris* had low flat osteoderms and a club as its signature feature.
-   `python3 tools/lp_organism_prompt.py CR04`
-2. **Keep the fauna coming.** Next best value: **CR06 Quetzalcoatlus** (the sky has 11 drawn
-   silhouettes and no real animal), **CR02 Triceratops** (`mid`), **CR31 Inoceramus** (`abyss`, and
-   it is the shell window's subject). Then the four `macro`-plane invertebrates — ant, beetle larva,
-   earthworm, cicada nymph — which are the moat: drawn at 34× inside the log window, they are the
-   only place a viewer sees Cretaceous anatomy at hand-lens scale.
-3. **`land_lava_flow`** — the one plate the parked lava field is waiting on. Camera a few hundred
-   metres back, dark crust dominant. The close-up fissure plates cannot do this job; see below.
-4. **The annotation layer still does not exist.** Callout numerals tying scene positions to the 32
-   field-guide entries, the Law #2 magnification note, the scale bar. Pure vector furniture, no
-   renders needed, and it is what makes this a *scientific plate* rather than a landscape.
-   `scalebar_audition.html` and `glyph_audition.html` already exist.
-5. **Two confidence badges over-claim, and they print.** CR23 horseshoe crab is `well_documented` in
-   the roster and `speculative` in its own research; CR24 Baculites is `well_documented` vs
-   `reasonable_inference`. The research carries the claim ledgers and postdates the roster values, so
-   the roster is very likely wrong. Needs Eric's decision — the build reports it and changes nothing.
-   CR09's age range also disagrees ([69,66] roster vs [72,66] research), which feeds
-   `roster_audit.py`'s Law #1 check.
-6. **Seven records describe their own poster placement in prose**, and CR01/CR16 already disagree with
-   current staging — CR01 says "crossing the foreground" and he now stands on the central rise. The
-   durable fix is generating that sentence from `stage` data instead of hand-writing it.
-7. **CR03's feathering vs. its confidence badge.** It is shaggy-feathered along the neck and back;
-   hadrosaur skin impressions show scales, and the roster marks it `well_documented`. The badge and
-   the reconstruction disagree. Disclosure is meant to be the trust signal.
+---
 
-## Composition, honestly
+## Where we need to work — the honest list
 
-The hierarchy now works — rex leads, Mosasaurus answers, the monster explains why — and the size
-cascade is doing the poster's central job: Edmontosaurus and Ankylosaurus sit on the *same* plane,
-so 305 px against 203 px is nothing but the honest difference between 12 m and 8 m.
+**Why it still doesn't feel real (Eric's read, and mine):**
 
-Still open: **the far right and the underground are empty of life.** Six underground organisms and
-seven more marine ones have declared homes and no bodies. The `shore` plane has nobody at all, and
-five organisms name the river margin as home while no plate contains a river.
+1. **No foreground.** Nothing passes in front of any animal's feet — no tufts, rocks, ferns, dust. Every animal is a sticker
+   on the ground plane. This is the single biggest tell.
+2. **The poses don't belong to the scene.** Every cutout is one MJ studio pose shot on grey. Flip/tilt cannot make the
+   Triceratops charge, the Edmontosaurus look back, the raptor leap. **Re-shoot in MJ**, and shoot *for the story*.
+3. **Lighting is mixed.** MJ rendered each animal under its own studio light. The scene has a low sunset key from the
+   upper right. Re-shoots should carry that light in the prompt (warm rim, cool fill), or Photoshop has to fake it.
+4. **The plain is a flat gradient** with no rocks, bushes or ferns at animal scale to interact with.
+5. **The small animals are flat and undersized** (Pachycephalosaurus, Ornithomimus, Ankylosaurus).
+6. **The windows** are a plate with animals pasted on top — no contact shadow on the window's surface, and the animals are
+   lit by studio light, not the window's glow.
+7. **Sea:** the Inoceramus/crinoid still read as objects on black; the shelf fish are floating cutouts with no interaction.
+8. **The nest** lost its soil bowl and has 6–8 eggs, not 7. The hyphae need Screen. The Prognathodon head is longer than its
+   dossier ("short, deep, blunt").
 
-## Status — `backdrop_v8` (2026-07-29)
+**Content debts:** CR09's age range disagrees (roster [69,66] vs research [72,66]) and feeds `roster_audit.py`'s Law #1;
+CR03's shaggy feathers vs its `well_documented` badge; seven records describe their own placement in prose (CR01/CR16 now
+wrong) — generate that sentence from `stage`. CR23's page has an "editorial hold".
 
-- **Windows lost their borders.** `--windows glass` is the shipped mode: per-window organic aperture
-  (`aperture()`), barrel bulge, dissolving rim, no brass. Eric: *"i like no borders, the transparency
-  looks soo cool… it really pops when you step back."* It pops at distance because a dissolving edge
-  discards high frequency, which distance eats anyway — what survives is the low-frequency signal of
-  a patch at a different scale. A ruled border is the opposite: loud at two feet, gone at six.
-- **The volcano is a monster, and it needed two blend passes.** Darken transfers only what is darker
-  than the destination, and everything that makes the reshoot violent — lightning, incandescent
-  crater, flank lava — is *brighter* than our sky. One pass would have composited the cone and
-  deleted the eruption. It now gets darken for the rock plus a **warmth-keyed lighten** for the fire
-  (fire runs R−B ≈ 200, the peach sky ≈ 70, which separates where no brightness threshold could).
-- **The ocean got zones, not more room.** The waterline *is* the horizon — both measure y 0.30 — so
-  it cannot rise on the right without breaking at the coast. What was missing was differentiation.
-- **`rise` is a new plane.** Elevation decouples screen-y from distance: on flat ground higher means
-  further, but an animal atop a raised feature is high because the *ground* is. Forcing the bluff
-  onto the flat-ground curve made a 13 m titan 180 px.
-- **Water blending reads depth, not plane distance.** `deep` at ×0.88 was getting 7% absorption, so a
-  17 m animal over the abyss was crisper than its water. Now on the same extinction curve the column
-  is graded with, so organism and ocean agree by construction.
+**Not started (Eric: "dial in the poster before worrying about backend QR and website stuff"):** the QR field-guide app with
+image recognition. Decisions already made: ONE master QR (per-entry QRs are gone); every organism keeps a canonical cutout
+and a placed bounding box in `annotations.json` — that is the recognition set and the tap map.
 
-## Traps re-learned this session
+**Housekeeping:** ~25 commits on `main`, **not pushed** (origin dual-pushes to both remotes; LFS objects need a separate sync
+to the dev mirror — `tools/end_session_daddy.sh` refuses to run on main). `printify/` still has two unrelated uncommitted
+edits; `.agents/`, `.codex/`, `AGENTS.md` are untracked config from another agent runtime.
 
-- **A source plate's geometry cannot be masked away.** Four attempts to use close-up fissure plates
-  as mid-distance lava field failed identically. Lighten drops the black crust that makes lava
-  legible; alpha keeps it and reads as a pale wedge. Same shape of failure as `ocean_shelf_dropoff`
-  being a head-on wall. Harvest what a render nailed; shoot the geometry it missed.
-- **Check what consumes a slot before blaming the render.** `geo_volcanic_ash` was written as a
-  ground ash *bed* and MJ delivered exactly that; putting it in the sky was the error, not the plate.
-- **A mask still partly opaque where its own canvas ends is a ruled edge.** Hit twice: `blob_mask` at
-  a 7:1 aspect is ~18% opaque at its short-axis edges, and the micro band had no coastline hold-out
-  at all, so the puddle composited into the sea.
-- **Value, not hue, is what stops a plate seating.** A brilliant-white ash bed cannot be placed
-  anywhere in an orange sunset world; no position and no tint fixed it. The prompt had asked for
-  "pale grey".
-- **A comment is not a mechanism.** "All stay on the land side" was false for two of four plates.
-
-## Housekeeping
-
-- **8 commits unpushed** at session end, on branch `add-carnotaurus-species` — a stale name now
-  carrying Living Past work. Worth renaming or branching cleanly.
-- `printify/CLAUDE.md` and `printify/printify_publisher.py` carry uncommitted edits from an earlier
-  session — not this session's work, left alone deliberately.
-- `.agents/`, `.codex/`, `AGENTS.md` are untracked config from another agent runtime. Left untracked
-  pending a decision.
-- Session close: `tools/end_session_daddy.sh`. LFS objects need a separate sync to the dev mirror.
-
-_(Earlier launch prompts: `SESSION_2026-07-10.md`, `SESSION_2026-07-23.md`. The 2026-07-28 ten
-criticisms and their fixes are in `PLATE_ASSEMBLY.md`.)_
+_(Earlier launch prompts: `SESSION_2026-07-10.md`, `SESSION_2026-07-23.md`.)_
