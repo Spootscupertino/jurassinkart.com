@@ -392,7 +392,7 @@
       "position": 1,
       "commonName": "Borealosuchus",
       "scientificName": "Borealosuchus sternbergii",
-      "type": "marine_reptile",
+      "type": "land_animal",
       "size": "4 m",
       "diet": "Carnivore",
       "ageRange_Ma": [
@@ -561,7 +561,7 @@
         72.0,
         66.0
       ],
-      "confidence": "well_documented",
+      "confidence": "speculative",
       "status": "roster",
       "notes": "living-relative survivor.",
       "pose": "seen from directly above in dorsal view, domed horseshoe-shaped carapace, hinged rear abdomen with marginal spines, long straight tail spine fully extended",
@@ -588,7 +588,7 @@
         83.0,
         66.0
       ],
-      "confidence": "well_documented",
+      "confidence": "reasonable_inference",
       "status": "roster",
       "framing_mode": "figure",
       "pose": "a long straight slender tapering conical ammonite shell held horizontally, the soft-bodied cephalopod head and short tentacles emerging from the wide open aperture",
