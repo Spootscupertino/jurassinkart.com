@@ -111,6 +111,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=pathlib.Path, default=ROOT / "working/backdrop_cast.png")
     ap.add_argument("--backdrop", type=pathlib.Path, default=BACKDROP,
                     help="plate to stand the cast on (defaults to the last locked backdrop)")
+    ap.add_argument("--layers-dir", type=pathlib.Path, default=None,
+                    help="also dump every organism as its own UNTINTED, correctly scaled + positioned PNG "
+                         "(plus its contact shadow) and a manifest.json, for tools/export_psd.py")
     args = ap.parse_args(argv)
 
     scene = Image.open(args.backdrop).convert("RGBA")
@@ -143,6 +146,7 @@ def main(argv=None) -> int:
 
     # far planes first so nearer animals occlude them
     placed.sort(key=lambda t: -PLANES[t[1]][0])
+    manifest = []
     for org, plane, fx, path in placed:
         mul, gy, anchor = PLANES[plane]
         iso = isolate(path)
@@ -158,6 +162,8 @@ def main(argv=None) -> int:
         gy = float((org.get("stage") or {}).get("y", gy))
         ax, ay = round(W * fx), round(H * gy)
         subj = iso.resize((tw, th), Image.LANCZOS)
+        raw_subj = subj.copy()      # untinted, for the layered export
+        treatment = "none"
 
         # Atmospheric perspective: the further back, the more the animal takes on the haze. Which
         # haze depends on what it is standing in — warm evening air on the land side, blue-green
@@ -183,6 +189,7 @@ def main(argv=None) -> int:
             a[..., :3] = a[..., :3] * (1 - absorb) + WATER_TINT * absorb
             a[..., :3] *= 1.0 - 0.30 * k          # and light dies going down, so it darkens too
             subj = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+            treatment = f"water absorb {absorb:.2f}, dim {0.30*k:.2f}"
             print(f"       water: depth {lt:.2f} of column -> absorb {absorb:.2f}, dim {0.30*k:.2f}")
         elif mul < 1.0:
             a = np.asarray(subj.convert("RGBA"), np.float32)
@@ -190,25 +197,48 @@ def main(argv=None) -> int:
             tint = np.array([228, 205, 176], np.float32)
             a[..., :3] = a[..., :3] * (1 - haze) + tint * haze
             subj = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+            treatment = f"sunset haze {haze:.2f}"
 
         # A contact shadow is a claim that the animal is standing on something. Swimming, flying and
         # sectioned-into-the-soil animals are not, and pasting an ellipse under a Mosasaurus is how
         # a composite starts looking like a collage.
+        shadow_layer = None
         if anchor == "ground":
             sh, spad = contact_shadow((tw, th), strength=int(150 * min(mul, 1.0)))
             shadow = Image.new("RGBA", sh.size, (12, 10, 8, 0))
             shadow.putalpha(sh)
-            scene.alpha_composite(shadow, (ax - tw // 2 - spad, ay - sh.height // 2))
+            shadow_at = (ax - tw // 2 - spad, ay - sh.height // 2)
+            scene.alpha_composite(shadow, shadow_at)
+            shadow_layer = (shadow, shadow_at)
             top = ay - th
         else:
             top = ay - th // 2
         scene.alpha_composite(subj, (ax - tw // 2, top))
+        if args.layers_dir:
+            args.layers_dir.mkdir(parents=True, exist_ok=True)
+            slug = f"{org['id']}_{(org.get('commonName') or 'x').replace(' ', '_')}"
+            entry = dict(id=org["id"], name=org.get("commonName"), plane=plane, metres=width_m,
+                         px_wide=tw, scale=mul, treatment=treatment, x=ax - tw // 2, y=top,
+                         file=f"{slug}.png", shadow=None, magnified=plane in MACRO_PLANES)
+            raw_subj.save(args.layers_dir / entry["file"])
+            if shadow_layer:
+                entry["shadow"] = f"{slug}_shadow.png"
+                entry["shadow_x"], entry["shadow_y"] = shadow_layer[1]
+                shadow_layer[0].save(args.layers_dir / entry["shadow"])
+            manifest.append(entry)
         note = "  LAW #2 magnified" if plane in MACRO_PLANES else ""
         print(f"  {org['id']} {org.get('commonName'):<20} {plane:<5} x{fx:.3f} ×{mul:<5.2f} "
               f"{width_m:>5} m -> {tw:4}px ({100*tw/W:4.1f}% of width){note}")
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     scene.convert("RGB").save(args.out)
+    if args.layers_dir:
+        import json, shutil
+        (args.layers_dir / "backdrop.png").write_bytes(args.backdrop.read_bytes())
+        shutil.copyfile(args.out, args.layers_dir / "reference_composite.png")
+        (args.layers_dir / "manifest.json").write_text(json.dumps(
+            dict(backdrop=args.backdrop.name, size=[W, H], layers=manifest), indent=1))
+        print(f"wrote {len(manifest)} organism layers -> {args.layers_dir}")
     print(f"\nwrote {args.out}  ({W}x{H})")
     return 0
 

@@ -70,3 +70,4 @@ print_masters/
 
 # Flux eval renders — generated test images, regenerate via flux/generate.py
 assets/gallery/flux/evals/
+.venv_psd/
