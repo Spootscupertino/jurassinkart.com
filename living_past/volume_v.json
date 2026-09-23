@@ -162,9 +162,10 @@
       "needsRefs": true,
       "swapReason": "replaces Struthiomimus (Campanian); the Hell Creek ornithomimid.",
       "stage": {
-        "x": 0.402,
+        "x": 0.262,
         "plane": "far"
-      }
+      },
+      "stageNote": "2026-09-23: moved from x .402 — on the far plane that is directly under the rex's foot and behind the Edmontosaurus's tail. Open ground between the Triceratops and the Edmontosaurus."
     },
     {
       "id": "CR08",
@@ -183,9 +184,10 @@
       "status": "roster",
       "notes": "'Dracorex' and 'Stygimoloch' are now regarded as juveniles of this taxon.",
       "stage": {
-        "x": 0.196,
+        "x": 0.135,
         "plane": "far"
-      }
+      },
+      "stageNote": "2026-09-23: moved from x .196 — on the far plane it sat directly behind the Triceratops (x .20, mid) and read as riding its back."
     },
     {
       "id": "CR09",
@@ -531,9 +533,11 @@
       "needsRefs": true,
       "swapReason": "replaces Protostega (Campanian); large Hell Creek monitor-grade lizard, shore predator.",
       "stage": {
-        "x": 0.452,
-        "plane": "fg"
-      }
+        "x": 0.15,
+        "plane": "fg",
+        "y": 0.585
+      },
+      "stageNote": "2026-09-23: moved from the rocky bluff slope (x .452, where a 138 px pale animal disappears) to the open left plain, foreground. The dossier calls it a terrestrial shoreline visitor, so the plain is equally supportable and keeps its feet on flat ground."
     },
     {
       "id": "CR23",
