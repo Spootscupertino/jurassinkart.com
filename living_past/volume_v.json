@@ -245,9 +245,12 @@
       "pose": "a plump C-curved pale grub lying on its side, three-quarter view, body segments, head capsule and three pairs of small thoracic legs clearly shown",
       "surface": "cleanly detailed soft translucent cuticle and segmentation",
       "stage": {
-        "x": 0.058,
-        "plane": "macro"
-      }
+        "x": 0.062,
+        "plane": "macro",
+        "y": 0.8,
+        "spanM": 0.021
+      },
+      "stageNote": "2026-09-23: log window, 100x. A C-curled grub: its plate width is ~70% of its straightened 3 cm length, so spanM is 2.1 cm."
     },
     {
       "id": "CR12",
@@ -266,9 +269,11 @@
       "status": "roster",
       "pose": "full lateral profile, all six legs planted, elbowed antennae, narrow waist and petiole clearly shown, mandibles visible",
       "stage": {
-        "x": 0.128,
-        "plane": "macro"
-      }
+        "x": 0.15,
+        "plane": "macro",
+        "y": 0.875
+      },
+      "stageNote": "2026-09-23: log window, 100x (1 cm -> ~46 px), the smallest thing in it and the honest ratio: a quarter the length of the cicada nymph. Pure profile, so no spanM."
     },
     {
       "id": "CR13",
@@ -290,9 +295,12 @@
       "surface": "cleanly detailed moist ringed cuticle",
       "ar": "3:2",
       "stage": {
-        "x": 0.196,
-        "plane": "macro"
-      }
+        "x": 0.105,
+        "plane": "macro",
+        "y": 0.885,
+        "spanM": 0.043
+      },
+      "stageNote": "2026-09-23: log window, 100x. The plate is a figure-8 loop, so its visible width is ~43% of the worm's 10 cm length (path length estimated from mask area / thickness), i.e. a 4.3 cm span."
     },
     {
       "id": "CR14",
@@ -311,9 +319,11 @@
       "status": "roster",
       "pose": "a stout pale burrowing nymph in three-quarter view, enlarged raptorial digging forelegs and stubby wing buds clearly shown",
       "stage": {
-        "x": 0.222,
-        "plane": "macro"
-      }
+        "x": 0.118,
+        "plane": "macro",
+        "y": 0.795
+      },
+      "stageNote": "2026-09-23: log window, 100x (4 cm -> ~185 px). Pure profile, so no spanM."
     },
     {
       "id": "CR15",

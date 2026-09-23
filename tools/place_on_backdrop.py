@@ -63,7 +63,12 @@ PLANES = {
     # invisible; inside the macro window it is drawn at ~40x, which is exactly what the window is
     # for and what the ruled brass frame is announcing. This is the one multiplier in the file that
     # is NOT distance, and it is only honest because the poster says so.
-    "macro": (34.0, 0.760, "centre"),
+    # 2026-09-23: 34x -> 100x. At 34x a 1 cm ant was 16 px, which is not a magnification, it is a
+    # speck in a window whose only job is to show it. 100x makes the ant ~46 px, the 3 cm beetle larva
+    # ~138 px, the 4 cm cicada nymph ~185 px and a curled 10 cm earthworm ~200 px: one uniform,
+    # declared magnification for the whole log window, so the four stay honest against EACH OTHER and
+    # the key can print every true size (Law #2).
+    "macro": (100.0, 0.830, "centre"),
     # The shoreline window (backdrop_v9, MACRO_WINS window 3). It magnifies the river margin at x .57-.69
     # by 8x, and declares it exactly as `macro` does: the base scale is the `far` ground curve
     # (0.30 x 46.15 px/m = 13.8 px/m, because that is where the coastline it looks at sits), and
