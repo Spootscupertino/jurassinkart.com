@@ -119,6 +119,23 @@ PLATES: dict[str, dict] = {
             f"the rim, {FLORA} at the margin, {WARM}, shallow depth of field, natural color, "
             "photographic, nothing stylised"),
         no=NO_FLOOR),
+    # The shoreline window (2026-09-23). The `shore` plane sits on the horizon line, so the six
+    # shore organisms (croc, turtle, gar, champsosaur, guitarfish, horseshoe crab) were 5-55 px
+    # specks on the far flats. Eric chose a fifth window over skipping them: a magnification of the
+    # river margin, so they can be drawn at hand-lens scale like the log window's insects. The plate
+    # therefore has to be an EMPTY, lit, low-angle margin with open foreground for compositing —
+    # water, wet sand, shell and pebble, no animals, and a clear band of bare sand in the lower half.
+    "micro_shore_margin": dict(
+        group="micro", ar="3:2",
+        idea="river margin — the shoreline window's ground: shallow water meeting wet sand at animal eye-level",
+        prompt=(
+            "low-angle photograph at ground level of the shallow margin of a river mouth, a thin "
+            "sheet of clear water lapping onto smooth wet tan sand, fine ripple marks in the sand, "
+            "a few scattered pebbles and small bivalve shells, a soft shoreline curve crossing the "
+            "frame from lower left to upper right, open bare sand across the lower half of the "
+            "frame, dark silty shallows beyond, a faint warm reflection of the sunset sky on the "
+            f"water, {WARM}, shallow depth of field, natural color, photographic, nothing stylised"),
+        no=f"{NO_FLOOR}, tracks, footprints, seaweed, driftwood, plants"),
     "micro_bark_crevice": dict(
         group="micro", ar="2:3",
         idea="bark crevice — the vertical surface habitat; everything else in the set is ground",

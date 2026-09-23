@@ -23,7 +23,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from compose_organism import ORGS, isolate, parse_width_m
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BACKDROP = ROOT / "living_past/plates/backdrop_v8.png"
+BACKDROP = ROOT / "living_past/plates/backdrop_v9.png"
 
 # plane -> (scale multiplier, y as fraction of canvas height, anchor)
 #
@@ -64,8 +64,18 @@ PLANES = {
     # for and what the ruled brass frame is announcing. This is the one multiplier in the file that
     # is NOT distance, and it is only honest because the poster says so.
     "macro": (34.0, 0.760, "centre"),
+    # The shoreline window (backdrop_v9, MACRO_WINS window 3). It magnifies the river margin at x .57-.69
+    # by 8x, and declares it exactly as `macro` does: the base scale is the `far` ground curve
+    # (0.30 x 46.15 px/m = 13.8 px/m, because that is where the coastline it looks at sits), and
+    # 8 x 0.30 = 2.4. `y` is the sand line inside the window, so "ground" animals stand on the sand.
+    # A 2 m gar is then 220 px in a 345 px window; the 4 m crocodile is too big for it, which is
+    # honest: it stays outside on the flats, at 55 px, as the wide view of the same place.
+    "shorewin": (2.40, 0.700, "ground"),
+    # the same 8x lens, for animals IN the lapping water at the window's upper half rather than
+    # standing on the sand — a gar hovers, so it is centred, not grounded
+    "shorewat": (2.40, 0.570, "centre"),
 }
-MACRO_PLANES = {"macro"}
+MACRO_PLANES = {"macro", "shorewin", "shorewat"}
 # the reference animal spans this fraction of canvas width on the FOREGROUND plane
 REF_FRAC = 0.20
 REF_M = 13.0          # T. rex, the volume's land titan
@@ -79,11 +89,19 @@ WET_MIN, WET_MAX = 0.12, 0.42
 
 
 def contact_shadow(size, strength=150):
-    w, h = size
-    sh = Image.new("L", (w, max(6, h // 7)), 0)
+    """An elliptical contact shadow, blurred INSIDE a padded canvas.
+
+    The old version blurred an ellipse on a canvas exactly its own size, so the Gaussian was clipped
+    at the canvas edge and the shadow came out as a hard-edged bar — most visible on small animals,
+    where the canvas is only a few pixels tall. Pad first, blur, and let the falloff finish."""
     from PIL import ImageDraw
-    ImageDraw.Draw(sh).ellipse((0, 0, w, sh.height), fill=strength)
-    return sh.filter(ImageFilter.GaussianBlur(max(4, sh.height // 3)))
+    w, h = size
+    eh = max(6, h // 7)
+    blur = max(4, eh // 3)
+    pad = blur * 3
+    sh = Image.new("L", (w + 2 * pad, eh + 2 * pad), 0)
+    ImageDraw.Draw(sh).ellipse((pad, pad, pad + w, pad + eh), fill=strength)
+    return sh.filter(ImageFilter.GaussianBlur(blur)), pad
 
 
 def main(argv=None) -> int:
@@ -135,6 +153,9 @@ def main(argv=None) -> int:
             else (parse_width_m(org.get("size", "")) or 1.0)
         tw = max(4, round(width_m * px_per_m * mul))
         th = max(1, round(iso.height * tw / iso.width))
+        # `stage.y` overrides the plane's y for one organism — two animals sharing a window plane
+        # (a gar and a champsosaur, both in the same shallows) need different depths in it.
+        gy = float((org.get("stage") or {}).get("y", gy))
         ax, ay = round(W * fx), round(H * gy)
         subj = iso.resize((tw, th), Image.LANCZOS)
 
@@ -174,10 +195,10 @@ def main(argv=None) -> int:
         # sectioned-into-the-soil animals are not, and pasting an ellipse under a Mosasaurus is how
         # a composite starts looking like a collage.
         if anchor == "ground":
-            sh = contact_shadow((tw, th), strength=int(150 * min(mul, 1.0)))
+            sh, spad = contact_shadow((tw, th), strength=int(150 * min(mul, 1.0)))
             shadow = Image.new("RGBA", sh.size, (12, 10, 8, 0))
             shadow.putalpha(sh)
-            scene.alpha_composite(shadow, (ax - tw // 2, ay - sh.height // 2))
+            scene.alpha_composite(shadow, (ax - tw // 2 - spad, ay - sh.height // 2))
             top = ay - th
         else:
             top = ay - th // 2

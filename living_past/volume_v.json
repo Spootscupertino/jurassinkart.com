@@ -388,9 +388,10 @@
       "surface": "cleanly detailed osteoderm-armoured scaly hide",
       "ar": "3:2",
       "stage": {
-        "x": 0.535,
-        "plane": "shore"
-      }
+        "x": 0.585,
+        "plane": "far"
+      },
+      "stageNote": "2026-09-23: `shore` (y .338) is the horizon line, so a shore animal stands in haze above the flats with no ground. Placed on the `far` ground curve at the tidal flats instead."
     },
     {
       "id": "CR18",
@@ -415,9 +416,12 @@
       "surface": "cleanly detailed sculptured shell scutes and coarse scaly skin",
       "ar": "3:2",
       "stage": {
-        "x": 0.492,
-        "plane": "shore"
-      }
+        "x": 0.64,
+        "plane": "shorewin",
+        "y": 0.69,
+        "spanM": 0.85
+      },
+      "stageNote": "2026-09-23: on the sand inside the shoreline window (8x). Three-quarter plate, so spanM sizes it by body height rather than the ~1 m shell length; the dossier supports a walking pose on firm shore ground, not swimming."
     },
     {
       "id": "CR19",
@@ -437,9 +441,11 @@
       "needsRefs": true,
       "swapReason": "replaces Hesperornis; Hell Creek gar — a 'still with us today' survivor for the web panel.",
       "stage": {
-        "x": 0.612,
-        "plane": "shore"
-      }
+        "x": 0.61,
+        "plane": "shorewat",
+        "y": 0.552
+      },
+      "stageNote": "2026-09-23: inside the shoreline window (MACRO_WINS 3, 8x). A gar hovers in the lapping water, so it is centred on the water half of the window, not grounded on the sand."
     },
     {
       "id": "CR20",
@@ -488,9 +494,11 @@
       "surface": "cleanly detailed fine scaly skin",
       "ar": "3:2",
       "stage": {
-        "x": 0.572,
-        "plane": "shore"
-      }
+        "x": 0.645,
+        "plane": "shorewat",
+        "y": 0.605
+      },
+      "stageNote": "2026-09-23: the dossier says the poster shows a generic SWIMMING individual, so it goes in the shoreline window's water beside the gar, not standing on the sand."
     },
     {
       "id": "CR22",

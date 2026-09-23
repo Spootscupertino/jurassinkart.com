@@ -169,6 +169,17 @@ MACRO_WINS = [
          lobe_x=0.34, lift=1.12, over=0.34, seed=193,
          roundness=2.2, wobble=0.12, barrel=0.13,
          crop=(0.02, 0.30, 0.40, 0.80), flip=True),
+    # THE SHORELINE WINDOW (2026-09-23). Six organisms name the river margin as home and were 5-55 px
+    # specks: the `shore` plane sat on the horizon line, so an animal there was standing in haze. Eric
+    # chose a fifth window over skipping them — a magnification of the river margin, stacked directly
+    # above the shell window so the right-hand column reads shore -> shelf -> seafloor, one vertical
+    # argument in three lenses. It sits where the coastline actually crosses the frame (x .57-.68),
+    # which is what makes it a magnification of what is BEHIND it rather than a picture placed on top.
+    # The animals are composited into it by place_on_backdrop.py at a declared magnification.
+    dict(box=(0.575, 0.480, 0.690, 0.720), slots=("micro_shore_margin",), require=True,
+         lobe_x=0.50, lift=1.00, over=0.20, seed=211, warm=0.05,
+         roundness=2.3, wobble=0.10, barrel=0.15,
+         crop=(0.0, 0.10, 1.0, 1.0), flip=False),
     # Eric's idea, and it completes the system: a window on the volcano, showing geology.
     #
     # The content makes an argument the poster could not otherwise make out loud. The magnified

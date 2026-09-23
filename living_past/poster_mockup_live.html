@@ -125,7 +125,7 @@ addEventListener('keydown', e=>{
 
 <div class="poster">
   <div class="scene">
-    <img src="plates/_scene_live.png" alt="Late Cretaceous composited scene">
+    <img id="sceneimg" src="plates/_scene_live.png" alt="Late Cretaceous composited scene">
     <div class="titleover">
       <div class="place">LATE CRETACEOUS</div>
       <div class="when">66 million years ago</div>
@@ -187,6 +187,9 @@ addEventListener('keydown', e=>{
 </div>
 
 <script>
+  // the cast changes every few minutes while it is being built, and the browser happily serves the
+  // previous _scene_live.png from cache — so the poster showed animals that were no longer current
+  document.getElementById('sceneimg').src='plates/_scene_live.png?t='+Date.now();
   const SECTIONS = { above:"Above Ground", underground:"Underground", shoreline:"Shoreline", ocean:"Ocean" };
   // `<use href="#g-land">` only resolves against symbols in the SAME document, so the locked glyph
   // sheet has to be inlined rather than linked. Injected at the top of <body> where it is inert
