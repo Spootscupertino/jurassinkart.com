@@ -53,13 +53,13 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.135,
+        "x": 0.095,
         "plane": "mid",
-        "y": 0.665,
-        "mul": 1.05,
+        "y": 0.585,
+        "mul": 0.795,
         "spanM": 6.2,
-        "rot": -4,
-        "pose": "turns right to face the rex, head lowered for the charge"
+        "rot": -3,
+        "pose": "depth-consistent: mul follows the ground line (y), spaced across depth instead of lined up at one distance"
       },
       "stageNote": "2026-09-23: three-quarter plate (1.81:1), so spanM sizes it by body height (~3.2 m frill to foot) instead of the 8-9 m length. Moved 2026-09-23 from x .472 (lost in the bluff rocks, hazed to invisibility) to the open left plain beside the Ankylosaurus. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
@@ -79,12 +79,12 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.3,
-        "plane": "mid",
+        "x": 0.335,
+        "plane": "fg",
         "y": 0.665,
-        "mul": 1.0,
-        "rot": 4,
-        "pose": "flees left, head up and looking back over the run"
+        "mul": 1.093,
+        "rot": 3,
+        "pose": "depth-consistent: mul follows the ground line (y), spaced across depth instead of lined up at one distance"
       },
       "stageNote": " 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
@@ -104,13 +104,13 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.05,
+        "x": 0.19,
         "plane": "mid",
-        "y": 0.6,
-        "mul": 0.95,
+        "y": 0.535,
+        "mul": 0.609,
         "spanM": 4.8,
         "flip": true,
-        "pose": "flipped to face the rex beside the Triceratops — the two armoured animals hold the line"
+        "pose": "depth-consistent: mul follows the ground line (y), spaced across depth instead of lined up at one distance"
       },
       "stageNote": "2026-09-23 reshoot: three-quarter view, so the plate is foreshortened (1.57:1, a true profile is ~4:1). spanM sizes it by body height (~1.7 m + spike tops) instead of the 8 m length. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
@@ -132,12 +132,12 @@
       "needsRefs": true,
       "swapReason": "replaces Pteranodon (86 Ma, out of interval); large feathered Hell Creek dromaeosaur.",
       "stage": {
-        "x": 0.4,
+        "x": 0.425,
         "plane": "fg",
         "y": 0.69,
-        "mul": 1.05,
-        "rot": -7,
-        "pose": "stalks the fleeing herd, nose down into the lunge"
+        "mul": 1.186,
+        "rot": -6,
+        "pose": "depth-consistent: mul follows the ground line (y), spaced across depth instead of lined up at one distance"
       },
       "stageNote": " 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
@@ -183,12 +183,12 @@
       "needsRefs": true,
       "swapReason": "replaces Struthiomimus (Campanian); the Hell Creek ornithomimid.",
       "stage": {
-        "x": 0.25,
+        "x": 0.235,
         "plane": "far",
-        "y": 0.56,
-        "mul": 0.85,
+        "y": 0.478,
+        "mul": 0.397,
         "rot": -3,
-        "pose": "bolts left, mid-stride"
+        "pose": "depth-consistent: mul follows the ground line (y), spaced across depth instead of lined up at one distance"
       },
       "stageNote": "2026-09-23: moved from x .402 — on the far plane that is directly under the rex's foot and behind the Edmontosaurus's tail. Open ground between the Triceratops and the Edmontosaurus. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
@@ -209,12 +209,12 @@
       "status": "roster",
       "notes": "'Dracorex' and 'Stygimoloch' are now regarded as juveniles of this taxon.",
       "stage": {
-        "x": 0.19,
+        "x": 0.055,
         "plane": "far",
-        "y": 0.565,
-        "mul": 0.85,
+        "y": 0.49,
+        "mul": 0.441,
         "rot": 3,
-        "pose": "bolts left"
+        "pose": "depth-consistent: mul follows the ground line (y), spaced across depth instead of lined up at one distance"
       },
       "stageNote": "2026-09-23: moved from x .196 — on the far plane it sat directly behind the Triceratops (x .20, mid) and read as riding its back. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
@@ -571,11 +571,11 @@
       "needsRefs": true,
       "swapReason": "replaces Protostega (Campanian); large Hell Creek monitor-grade lizard, shore predator.",
       "stage": {
-        "x": 0.215,
+        "x": 0.135,
         "plane": "fg",
-        "y": 0.69,
-        "mul": 1.0,
-        "pose": "keeps its face to the rex"
+        "y": 0.65,
+        "mul": 1.037,
+        "pose": "depth-consistent: mul follows the ground line (y), spaced across depth instead of lined up at one distance"
       },
       "stageNote": "2026-09-23: moved from the rocky bluff slope (x .452, where a 138 px pale animal disappears) to the open left plain, foreground. The dossier calls it a terrestrial shoreline visitor, so the plain is equally supportable and keeps its feet on flat ground. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },

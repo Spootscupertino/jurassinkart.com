@@ -50,7 +50,7 @@ def cast_shadow(alpha, direction, strength, size_px):
     canvas = np.zeros((h + 4, w + 2 * pad), np.float32); canvas[:h, pad:pad + w] = alpha
     Hc, Wc = canvas.shape
     bottom = h - 1
-    k, sq = 2.3, min(0.24, 62.0 / max(h, 1))       # long and low: depth on the ground is capped, or a big animal throws a tall smear up the picture                       # shear (shadow length per unit height) and vertical squash onto the ground plane
+    k, sq = 2.3, min(0.28, 70.0 / max(h, 1))       # long and low: depth on the ground is capped, or a big animal throws a tall smear up the picture                       # shear (shadow length per unit height) and vertical squash onto the ground plane
     inv = 1.0 / sq
     d = float(direction)
     # output(x',y') samples input(x,y): x = x' - d*k*inv*(bottom-y') ... (shadow leans along `d`), y = bottom - inv*(bottom-y')
@@ -61,8 +61,8 @@ def cast_shadow(alpha, direction, strength, size_px):
     # fade with distance from the feet: contact is dark, the far tip of the shadow dissolves
     yy = np.arange(Hc, dtype=np.float32)[:, None]
     fade = np.clip(1.0 - (bottom - yy) / (bottom * sq + 1e-3), 0, 1) ** 0.8
-    s = np.clip(s * (0.45 + 0.75 * fade), 0, 1)
-    s = blur(s, max(1.5, size_px / 70))
+    s = np.clip(s * (0.7 + 0.6 * fade), 0, 1)
+    s = blur(s, max(1.2, size_px / 110))
     return s * strength, pad
 
 def caustics(shape, seed, scale=1.0):

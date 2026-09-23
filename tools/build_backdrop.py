@@ -110,9 +110,9 @@ LAND_BIAS = 0.34      # vertical crop bias on the land plate; < 0.5 keeps more o
 # Shrinking a hero is the trade, and it is the right one twice over: criticism #7 already wanted the
 # cone subordinate to the T. rex, and a monument that touches two edges of the frame reads bigger
 # than its pixel width because the eye completes it past the trim.
-VOLCANO_X = 0.0
+VOLCANO_X = -0.035       # 2026-09-23 (Eric: 'move the volcano more into the back left corner') — was 0.0
 VOLCANO_Y = 0.030
-VOLCANO_W = 0.300
+VOLCANO_W = 0.270
 # Criticism #7: the volcano and the T. rex compete. Both were large, high-contrast and upper-middle,
 # so the eye had two subjects and settled on neither. The monument is supposed to be the far wall of
 # the world, and the thing that puts a landmark *behind* a subject is not size, it is air: distance
@@ -225,7 +225,7 @@ MACRO_WINS = [
     # `geology_hellcreek.json` ("ash fall from the scene's volcano — the datable marker"), so the
     # cascade now runs along the base of the cone — magma in the vent, the ash it drops beside it,
     # and the same bed named again in the cutaway at the bottom of the plate.
-    dict(box=(0.2455, 0.3361, 0.2905, 0.4399), shape="circle",
+    dict(box=(0.1905, 0.3361, 0.2355, 0.4399), shape="circle",
          slots=("geo_volcanic_ash", "tex_bentonite"),
          lobe_x=0.40, lift=1.06, over=0.26, seed=197, warm=0.15,
          roundness=2.15, wobble=0.10, barrel=0.14,
@@ -236,7 +236,7 @@ MACRO_WINS = [
     # MAGMA — at the base of the cone, directly under the vent. Smaller than the ash window so the
     # whole cluster still ends above the `far` ground line (0.452); this one bottoms out at 0.385,
 # which is the cone's own base — the window is sitting on the ground the vent sits on.
-    dict(box=(0.1325, 0.3080, 0.1875, 0.4350), shape="circle",
+    dict(box=(0.0775, 0.3080, 0.1325, 0.4350), shape="circle",
          slots=("geo_magma_vent",), require=True,
          lobe_x=0.55, lift=1.00, over=0.26, seed=199, warm=0.10,
          roundness=2.1, wobble=0.11, barrel=0.16,
