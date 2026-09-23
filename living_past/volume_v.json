@@ -469,9 +469,12 @@
       "surface": "cleanly detailed shagreen skin and fine denticles",
       "ar": "2:3",
       "stage": {
-        "x": 0.648,
-        "plane": "shore"
-      }
+        "x": 0.6,
+        "plane": "shorewat",
+        "y": 0.628,
+        "spanM": 0.5
+      },
+      "stageNote": "2026-09-23: resting on the shallow bottom inside the shoreline window (8x), seen top-down. Roster says 30 cm; the dossier's range is 30-60 cm and the plate includes a curled tail, so spanM is 0.5 m."
     },
     {
       "id": "CR21",
@@ -543,9 +546,11 @@
       "surface": "cleanly detailed hard chitinous carapace",
       "ar": "2:3",
       "stage": {
-        "x": 0.668,
-        "plane": "shore"
-      }
+        "x": 0.612,
+        "plane": "shorewin",
+        "y": 0.672
+      },
+      "stageNote": "2026-09-23: on the wet sand at the water's edge inside the shoreline window (8x). The dossier places a horseshoe crab only in a transitional / marine-influenced setting, which is exactly what this margin is."
     },
     {
       "id": "CR24",
