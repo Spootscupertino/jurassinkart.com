@@ -220,7 +220,7 @@ addEventListener('keydown', e=>{
 <script>
   // the cast changes every few minutes while it is being built, and the browser happily serves the
   // previous _scene_live.png from cache — so the poster showed animals that were no longer current
-  document.getElementById('sceneimg').src='plates/_scene_live.png?t='+Date.now();
+  document.getElementById('sceneimg').src=(location.search.includes('blend')?'plates/_blend_v2_flat.png':'plates/_scene_live.png')+'?t='+Date.now();  // ?blend = the Photoshop-blended pass
   const SECTIONS = { above:"Above Ground", underground:"Underground", shoreline:"Shoreline", ocean:"Ocean" };
   // `<use href="#g-land">` only resolves against symbols in the SAME document, so the locked glyph
   // sheet has to be inlined rather than linked. Injected at the top of <body> where it is inert
