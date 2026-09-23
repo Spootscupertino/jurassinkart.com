@@ -90,6 +90,7 @@ PLANES = {
 # group as a whole is scaled to make the scene read. This is the one place those group factors live.
 GROUP_MUL = {
     **{i: 1.28 for i in ("CR01", "CR02", "CR03", "CR04", "CR05", "CR07", "CR08", "CR22")},   # the land tableau
+    **{i: 1.35 for i in ("CR25", "CR26", "CR29")},                          # the big marine reptiles and the shark
     "CR06": 2.1,                                                            # the pterosaur, alone in the sky
     **{i: 2.3 for i in ("CR24", "CR27", "CR28", "CR30")},                   # the sunlit-water fish and cephalopods
     **{i: 3.2 for i in ("CR31", "CR32")},                                   # the seafloor pair
@@ -168,6 +169,7 @@ def main(argv=None) -> int:
     manifest = []
     for org, plane, fx, path in placed:
         mul, gy, anchor = PLANES[plane]
+        mul = float((org.get("stage") or {}).get("mul", mul))     # per-animal perspective override (stage.mul), so a herd can stand at one depth
         iso = isolate(path)
         # `stage.spanM` is what a plate's visible width actually spans, in metres. It exists for
         # foreshortened views: the default assumes the plate is a true side profile whose width IS the

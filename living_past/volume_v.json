@@ -54,9 +54,11 @@
       "stage": {
         "x": 0.135,
         "plane": "mid",
+        "y": 0.665,
+        "mul": 1.05,
         "spanM": 6.2
       },
-      "stageNote": "2026-09-23: three-quarter plate (1.81:1), so spanM sizes it by body height (~3.2 m frill to foot) instead of the 8-9 m length. Moved 2026-09-23 from x .472 (lost in the bluff rocks, hazed to invisibility) to the open left plain beside the Ankylosaurus."
+      "stageNote": "2026-09-23: three-quarter plate (1.81:1), so spanM sizes it by body height (~3.2 m frill to foot) instead of the 8-9 m length. Moved 2026-09-23 from x .472 (lost in the bluff rocks, hazed to invisibility) to the open left plain beside the Ankylosaurus. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR03",
@@ -74,9 +76,12 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.265,
-        "plane": "mid"
-      }
+        "x": 0.3,
+        "plane": "mid",
+        "y": 0.665,
+        "mul": 1.0
+      },
+      "stageNote": " 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR04",
@@ -94,11 +99,13 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.048,
+        "x": 0.05,
         "plane": "mid",
-        "spanM": 2.8
+        "y": 0.6,
+        "mul": 0.95,
+        "spanM": 4.8
       },
-      "stageNote": "2026-09-23 reshoot: three-quarter view, so the plate is foreshortened (1.57:1, a true profile is ~4:1). spanM sizes it by body height (~1.7 m + spike tops) instead of the 8 m length."
+      "stageNote": "2026-09-23 reshoot: three-quarter view, so the plate is foreshortened (1.57:1, a true profile is ~4:1). spanM sizes it by body height (~1.7 m + spike tops) instead of the 8 m length. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR05",
@@ -118,9 +125,12 @@
       "needsRefs": true,
       "swapReason": "replaces Pteranodon (86 Ma, out of interval); large feathered Hell Creek dromaeosaur.",
       "stage": {
-        "x": 0.3,
-        "plane": "fg"
-      }
+        "x": 0.4,
+        "plane": "fg",
+        "y": 0.69,
+        "mul": 1.05
+      },
+      "stageNote": " 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR06",
@@ -162,10 +172,12 @@
       "needsRefs": true,
       "swapReason": "replaces Struthiomimus (Campanian); the Hell Creek ornithomimid.",
       "stage": {
-        "x": 0.222,
-        "plane": "far"
+        "x": 0.25,
+        "plane": "far",
+        "y": 0.56,
+        "mul": 0.85
       },
-      "stageNote": "2026-09-23: moved from x .402 — on the far plane that is directly under the rex's foot and behind the Edmontosaurus's tail. Open ground between the Triceratops and the Edmontosaurus."
+      "stageNote": "2026-09-23: moved from x .402 — on the far plane that is directly under the rex's foot and behind the Edmontosaurus's tail. Open ground between the Triceratops and the Edmontosaurus. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR08",
@@ -184,10 +196,12 @@
       "status": "roster",
       "notes": "'Dracorex' and 'Stygimoloch' are now regarded as juveniles of this taxon.",
       "stage": {
-        "x": 0.165,
-        "plane": "far"
+        "x": 0.19,
+        "plane": "far",
+        "y": 0.565,
+        "mul": 0.85
       },
-      "stageNote": "2026-09-23: moved from x .196 — on the far plane it sat directly behind the Triceratops (x .20, mid) and read as riding its back."
+      "stageNote": "2026-09-23: moved from x .196 — on the far plane it sat directly behind the Triceratops (x .20, mid) and read as riding its back. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR09",
@@ -542,11 +556,12 @@
       "needsRefs": true,
       "swapReason": "replaces Protostega (Campanian); large Hell Creek monitor-grade lizard, shore predator.",
       "stage": {
-        "x": 0.115,
+        "x": 0.215,
         "plane": "fg",
-        "y": 0.6
+        "y": 0.69,
+        "mul": 1.0
       },
-      "stageNote": "2026-09-23: moved from the rocky bluff slope (x .452, where a 138 px pale animal disappears) to the open left plain, foreground. The dossier calls it a terrestrial shoreline visitor, so the plain is equally supportable and keeps its feet on flat ground."
+      "stageNote": "2026-09-23: moved from the rocky bluff slope (x .452, where a 138 px pale animal disappears) to the open left plain, foreground. The dossier calls it a terrestrial shoreline visitor, so the plain is equally supportable and keeps its feet on flat ground. 2026-09-23 (Eric: the animals around the rex need to shine like him): brought forward — stage.mul/y put the herd at the depth where it reads at the rex's level of detail, instead of hazed into the back plain. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR23",
@@ -618,9 +633,10 @@
       "confidence": "well_documented",
       "status": "roster",
       "stage": {
-        "x": 0.815,
+        "x": 0.845,
         "plane": "deep"
-      }
+      },
+      "stageNote": " 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR26",
@@ -643,7 +659,7 @@
         "x": 0.8,
         "plane": "abyss"
       },
-      "stageNote": "2026-09-23: abyss plane under the Mosasaurus. On `deep` at x .662 it sat at the coast edge, pale, with its snout touching the Mosasaurus's jaw; at x .662 on abyss it lands inside the shell window. Open dark water is x>.72."
+      "stageNote": "2026-09-23: abyss plane under the Mosasaurus. On `deep` at x .662 it sat at the coast edge, pale, with its snout touching the Mosasaurus's jaw; at x .662 on abyss it lands inside the shell window. Open dark water is x>.72. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR27",
@@ -706,10 +722,10 @@
       "confidence": "reasonable_inference",
       "status": "roster",
       "stage": {
-        "x": 0.925,
+        "x": 0.93,
         "plane": "abyss"
       },
-      "stageNote": "2026-09-23: abyss plane. On `deep` at x .948 it was brighter than the water around it and its snout touched the Mosasaurus's tail tip."
+      "stageNote": "2026-09-23: abyss plane. On `deep` at x .948 it was brighter than the water around it and its snout touched the Mosasaurus's tail tip. 2026-09-23 (Eric: 'all the animals need to be bigger, way too much negative land space'): the herd is brought toward camera at its true relative size (perspective, not a bigger group), CR04 spanM 2.8->4.8 (a 3/4 view of an 8 m animal is ~5 m wide, not 2.8), the marine reptiles x1.35."
     },
     {
       "id": "CR30",
