@@ -91,10 +91,29 @@
   .frow .fl{ color:#9a8b6a; } .frow .fv{ color:#e4d8bc; text-align:right; }
   .blurb{ font-family:"EB Garamond",serif; font-style:italic; font-size:.7cqw; line-height:1.35; color:#d3c6a6; }
   .ckey{ display:flex; flex-direction:column; gap:.24cqw; }
+  .ckey .dot{ width:.52cqw; height:.52cqw; border-radius:50%; border:1px solid #b98f4e; flex:none; }
   .ckey .row{ display:flex; align-items:center; gap:.45cqw; font-family:"Optima",sans-serif; font-size:.56cqw; color:#cdbf9f; }
   .panel.master{ flex:0 0 auto; width:15%; flex-direction:row; align-items:center; justify-content:center; gap:.8cqw; }
   .master .qr{ width:4.6cqw; height:4.6cqw; flex:none; border:1px solid #b98f4e55; padding:.2cqw; background:#0d0f10; }
   .master .mlabel{ font-family:"Optima",sans-serif; font-size:.58cqw; letter-spacing:.12em; text-transform:uppercase; color:#8a7c60; line-height:1.4; }
+
+
+  /* ANNOTATION LAYER (2026-09-23) — SCOPE §2/§4: circled brass numerals on every organism, tied to the field
+     guide by id; drawn from annotations.json (tools/export_annotations.py) so they follow the cast. Vector,
+     never baked into the plate. Press N to hide them and look at the bare scene. */
+  .anno{ position:absolute; inset:0; pointer-events:none; z-index:4; }
+  .anno svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  body.nonum .anno{ display:none; }
+  .scalekey{ flex:1.7; }
+  .scalekey .sk{ display:flex; align-items:flex-end; gap:.9cqw; }
+  .scalekey .ruler{ position:relative; flex:none; width:9.6cqw; height:3.15cqw; }
+  .scalekey .ruler img{ position:absolute; right:0; bottom:.55cqw; width:9.6cqw; opacity:.92; }
+  .scalekey .ruler .human{ position:absolute; left:0; bottom:.55cqw; height:1.0cqw; fill:#d8b57a; }
+  .scalekey .ruler .ln{ position:absolute; left:0; right:0; bottom:.42cqw; height:1px; background:#b98f4e; }
+  .scalekey .ruler .tk{ position:absolute; bottom:.34cqw; width:1px; height:.16cqw; background:#8a7040; }
+  .scalekey .ruler .tl{ position:absolute; bottom:0; font:.36cqw "Optima",sans-serif; color:#8a7c60; transform:translateX(-50%); }
+  .scalekey .law{ font-family:"EB Garamond",serif; font-style:italic; font-size:.52cqw; line-height:1.3; color:#b7a983; }
+  .scalekey .law b{ font-style:normal; font-family:"Optima",sans-serif; font-weight:400; letter-spacing:.14em; color:#d8b57a; font-size:.44cqw; text-transform:uppercase; }
 
   /* TIMELINE */
   .timeline{ background:#060a0c; display:flex; align-items:center; position:relative; z-index:3; border-top:1px solid #ffffff10; }
@@ -126,6 +145,7 @@ addEventListener('keydown', e=>{
 <div class="poster">
   <div class="scene">
     <img id="sceneimg" src="plates/_scene_live.png" alt="Late Cretaceous composited scene">
+    <div class="anno" id="anno"></div>
     <div class="titleover">
       <div class="place">LATE CRETACEOUS</div>
       <div class="when">66 million years ago</div>
@@ -158,6 +178,17 @@ addEventListener('keydown', e=>{
     <div class="panel">
       <div class="ptitle">This world</div>
       <div class="blurb">The final chapter of the age of dinosaurs — a lush, ice-free world teeming with life, unaware of the asteroid already in the sky.</div>
+    </div>
+    <div class="panel scalekey">
+      <div class="ptitle">Sense of scale · true size stated</div>
+      <div class="sk">
+        <div class="ruler" id="ruler">
+          <img src="plates/key_mosasaurus_silhouette.png" alt="Mosasaurus, 17 m">
+          <svg class="human" viewBox="0 0 30 100" aria-label="Human, 1.8 m"><circle cx="15" cy="8" r="7"/><path d="M6 20h18l4 34-6 2-2 44h-6l-1-32-1 32h-6l-2-44-6-2z"/></svg>
+          <div class="ln"></div>
+        </div>
+        <div class="law" id="law"></div>
+      </div>
     </div>
     <div class="panel">
       <div class="ptitle">Reconstruction confidence</div>
@@ -234,4 +265,47 @@ addEventListener('keydown', e=>{
     }
   });
   qr(document.getElementById('masterqr'));
+
+  // ---- annotation layer -------------------------------------------------------------------------
+  // The scene <img> is object-fit:cover in a box that is not the plate's aspect, so plate pixels map to
+  // screen pixels through the same cover math the browser uses. Numerals go where an animal is, are
+  // pushed off each other, and get a hairline leader when the animal is smaller than the numeral.
+  fetch('annotations.json?t='+Date.now()).then(r=>r.json()).then(A=>{
+    // ruler ticks + Law #2 key, from data
+    const ruler=document.getElementById('ruler'), M=17, W=9.6;
+    for(let m=0;m<=M;m+=4){ const x=m/M*W;
+      ruler.insertAdjacentHTML('beforeend',`<div class="tk" style="left:${x}cqw"></div><div class="tl" style="left:${x}cqw">${m}${m==0?' m':''}</div>`); }
+    document.getElementById('law').innerHTML='<b>Enlarged</b> · '+A.windows.map(w=>`${w.name.toLowerCase()} ${w.mag}×`).join(' · ')+
+      '. Ant 1&nbsp;cm, worm 10&nbsp;cm, gar 2&nbsp;m — every true size is on its field-guide page. Ruler: Mosasaurus, 17&nbsp;m, beside a 1.8&nbsp;m person.';
+    const box=document.getElementById('anno'), img=document.getElementById('sceneimg');
+    const [PW,PH]=A.plate;
+    function draw(){
+      const bw=box.clientWidth, bh=box.clientHeight; if(!bw) return;
+      const k=Math.max(bw/PW, bh/PH), ox=(bw-PW*k)/2, oy=(bh-PH*k)/2;
+      const X=x=>ox+x*k, Y=y=>oy+y*k, cq=bw/100, R=.62*cq;      // ring radius: .62cqw = ~0.45 in at a 36 in print... /2
+      const items=A.organisms.map(o=>({o, bx:X(o.x), by:Y(o.y), bw:o.w*k, bh:o.h*k})).filter(d=>d.bx+d.bw>0&&d.bx<bw);
+      const placed=[]; let out='';
+      const hit=(x,y)=>placed.some(p=>Math.hypot(p.x-x,p.y-y)<R*2.35)||x<R||y<R||x>bw-R||y>bh-R;
+      // big animals first, so the small ones give way
+      items.sort((a,b)=>b.bw*b.bh-a.bw*a.bh).forEach(d=>{
+        const cx=d.bx+d.bw/2, cy=d.by+d.bh/2, g=R*1.15;
+        const cands=[[cx,d.by-g],[d.bx+d.bw+g,d.by-g*.2],[d.bx-g,d.by-g*.2],[cx,d.by+d.bh+g],[d.bx+d.bw*.8,d.by-g*1.9],[d.bx+d.bw*.2,d.by-g*1.9],
+                     [d.bx+d.bw+g*2,d.by-g*1.6],[d.bx-g*2,d.by-g*1.6],[cx,d.by-g*2.9],[cx,d.by+d.bh+g*2.4],[d.bx+d.bw+g*2.6,cy],[d.bx-g*2.6,cy]];
+        // on a big animal a numeral can sit on its body instead — the best-read spot
+        if(d.bw>R*16&&d.bh>R*8) cands.unshift([d.bx+d.bw*.52,d.by+d.bh*.42]);
+        const p=cands.find(([x,y])=>!hit(x,y))||cands[0];
+        placed.push({x:p[0],y:p[1]});
+        const far=Math.hypot(p[0]-cx,p[1]-cy) > Math.max(d.bw,d.bh)/2+R*.6;
+        // nearest point of the animal's box to the numeral, for the leader
+        const lx=Math.min(Math.max(p[0],d.bx),d.bx+d.bw), ly=Math.min(Math.max(p[1],d.by),d.by+d.bh);
+        if(far||Math.hypot(p[0]-lx,p[1]-ly)>R*1.3) out+=`<line x1="${p[0]}" y1="${p[1]}" x2="${lx}" y2="${ly}" stroke="#d8b57a" stroke-width="${.09*cq}" opacity=".85"/><circle cx="${lx}" cy="${ly}" r="${.14*cq}" fill="#d8b57a"/>`;
+        out+=`<g><circle cx="${p[0]}" cy="${p[1]}" r="${R}" fill="#0b0d0e" fill-opacity=".86" stroke="#d8b57a" stroke-width="${.1*cq}"/>`+
+             `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central" font-family="Cinzel,serif" font-weight="600" font-size="${.68*cq}" fill="#e9d7ac">${d.o.num}</text></g>`;
+      });
+      box.innerHTML=`<svg viewBox="0 0 ${bw} ${bh}">${out}</svg>`;
+    }
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{ if(img.complete) draw(); else img.onload=draw; });
+    addEventListener('resize',draw); img.addEventListener('load',draw);
+  });
+  addEventListener('keydown',e=>{ if(e.key.toLowerCase()==='n') document.body.classList.toggle('nonum'); });
 </script>

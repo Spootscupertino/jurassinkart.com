@@ -8,3 +8,4 @@ LAYERS=working/psd_layers
 rm -rf "$LAYERS"
 tools/_cast.sh --layers-dir "$LAYERS" | grep -E "wrote|^  CR" || exit 1
 .venv_psd/bin/python tools/export_psd.py "$LAYERS" "$OUT"
+python3 tools/export_annotations.py
