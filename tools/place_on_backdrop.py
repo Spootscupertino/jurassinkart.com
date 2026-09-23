@@ -23,7 +23,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from compose_organism import ORGS, isolate, parse_width_m
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BACKDROP = ROOT / "living_past/plates/backdrop_v9.png"
+BACKDROP = ROOT / "living_past/plates/backdrop_v10.png"
 
 # plane -> (scale multiplier, y as fraction of canvas height, anchor)
 #
@@ -79,8 +79,13 @@ PLANES = {
     # the same 8x lens, for animals IN the lapping water at the window's upper half rather than
     # standing on the sand — a gar hovers, so it is centred, not grounded
     "shorewat": (2.40, 0.570, "centre"),
+    # The burrow window (backdrop_v10, MACRO_WINS window 4), a declared 6x: Didelphodon (1 m with tail)
+    # comes out ~277 px in a ~450 px chamber, the 7-egg ring ~220 px, Cimolestes ~55 px. 8x was
+    # tried on paper and does not fit — the chamber is ~450 px wide and holds three things. `y` is the
+    # lit chamber floor (measured on the plate at ~.915).
+    "burrow": (6.00, 0.915, "ground"),
 }
-MACRO_PLANES = {"macro", "shorewin", "shorewat"}
+MACRO_PLANES = {"macro", "shorewin", "shorewat", "burrow"}
 # the reference animal spans this fraction of canvas width on the FOREGROUND plane
 REF_FRAC = 0.20
 REF_M = 13.0          # T. rex, the volume's land titan

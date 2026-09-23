@@ -180,6 +180,16 @@ MACRO_WINS = [
          lobe_x=0.50, lift=1.00, over=0.20, seed=211, warm=0.05,
          roundness=2.3, wobble=0.10, barrel=0.15,
          crop=(0.0, 0.10, 1.0, 1.0), flip=False),
+    # THE BURROW WINDOW (2026-09-23). The underground has four residents (Didelphodon, Cimolestes, a
+    # seven-egg nest clutch, the mycorrhizal network) and a soil ribbon a few dozen pixels tall, so
+    # there was nowhere for them to be. Eric: "a window with great detail zoomed in ... make it look
+    # like a burrow." It sits directly under the grass patch — a burrow beneath the moss — and runs
+    # down into the ribbon, so it is a magnification of what is BEHIND it, like the other five.
+    # Declared 8x by place_on_backdrop.py (`burrow` plane).
+    dict(box=(0.205, 0.700, 0.405, 0.985), slots=("micro_burrow_chamber",), require=True,
+         lobe_x=0.45, lift=1.10, over=0.16, seed=223, warm=0.04,
+         roundness=2.4, wobble=0.09, barrel=0.14,
+         crop=(0.0, 0.0, 1.0, 1.0), flip=False),
     # Eric's idea, and it completes the system: a window on the volcano, showing geology.
     #
     # The content makes an argument the poster could not otherwise make out loud. The magnified

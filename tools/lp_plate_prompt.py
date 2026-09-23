@@ -136,6 +136,27 @@ PLATES: dict[str, dict] = {
             "frame, dark silty shallows beyond, a faint warm reflection of the sunset sky on the "
             f"water, {WARM}, shallow depth of field, natural color, photographic, nothing stylised"),
         no=f"{NO_FLOOR}, tracks, footprints, seaweed, driftwood, plants"),
+    # The burrow window (2026-09-23). The underground has four residents (Didelphodon, Cimolestes, a
+    # seven-egg nest clutch, and the mycorrhizal network) and no room on a soil ribbon that is a few
+    # dozen pixels tall. Eric: "a window with great detail zoomed in ... make it look like a burrow."
+    # So the plate is a CUTAWAY: a side-on section through soil, like a museum diorama, with a smooth
+    # rounded tunnel opening into a domed chamber that has a bare level floor for the animals to be
+    # composited onto. Empty of life — MJ invents anatomically wrong creatures and eggs; the real
+    # ones are cut in at a declared 8x.
+    "micro_burrow_chamber": dict(
+        group="micro", ar="3:2",
+        idea="burrow cutaway — the underground window's stage: a domed chamber with a bare floor, in section",
+        prompt=(
+            "close-up photograph of a cutaway cross-section through dark loamy soil showing an "
+            "empty underground animal burrow seen from the side like a museum diorama, a smooth "
+            "rounded tunnel curving down from the upper left into a spacious domed chamber with a "
+            "level bare-earth floor, finely layered soil strata above and below the chamber, pale "
+            "fibrous plant roots hanging from the chamber ceiling and crossing the walls, faint "
+            "white threads of fungal hyphae clinging to the roots, a few small pebbles, deep shadow "
+            "in the far corners, warm low golden amber sunset light spilling in from the tunnel mouth "
+            "at the upper left and raking across the chamber floor with long soft shadows, "
+            "shallow depth of field, natural color, photographic, nothing stylised"),
+        no=f"{NO_FLOOR}, eggs, nest, mammal, insect, worm, bones, tracks, footprints, plants above ground, leaves"),
     "micro_bark_crevice": dict(
         group="micro", ar="2:3",
         idea="bark crevice — the vertical surface habitat; everything else in the set is ground",

@@ -205,9 +205,10 @@
       "confidence": "reasonable_inference",
       "status": "roster",
       "stage": {
-        "x": 0.152,
-        "plane": "soil"
-      }
+        "x": 0.278,
+        "plane": "burrow"
+      },
+      "stageNote": "2026-09-23: in the burrow window (6x, backdrop_v10), on the lit chamber floor. CAVEAT: the dossier says not to identify a burrow-maker, and this placement implies a burrow use — illustrative, one plausible reading, not evidence."
     },
     {
       "id": "CR10",
@@ -225,9 +226,11 @@
       "confidence": "reasonable_inference",
       "status": "roster",
       "stage": {
-        "x": 0.238,
-        "plane": "soil"
-      }
+        "x": 0.352,
+        "plane": "burrow",
+        "y": 0.905
+      },
+      "stageNote": "2026-09-23: burrow window (6x), on the chamber floor to the right of Didelphodon, beside the roots. A generalized furred body is reconstruction by comparison (dossier C06/C07); pose, colour, ears and whiskers are artistic."
     },
     {
       "id": "CR11",
@@ -349,9 +352,12 @@
       "recon": "accurate scientific reconstruction",
       "ar": "1:1",
       "stage": {
-        "x": 0.332,
-        "plane": "soil"
-      }
+        "x": 0.198,
+        "plane": "burrow",
+        "y": 0.93,
+        "spanM": 0.55
+      },
+      "stageNote": "2026-09-23: burrow window (6x), left foreground of the chamber floor. Illustrative ring (dossier: nothing identifies the parent, egg size or nest architecture); spanM 0.55 m = the ring's diameter. MJ drew 6-8 eggs, not exactly 7."
     },
     {
       "id": "CR16",
@@ -373,9 +379,12 @@
       "surface": "cleanly detailed translucent filament texture",
       "ar": "1:1",
       "stage": {
-        "x": 0.075,
-        "plane": "soil"
-      }
+        "x": 0.305,
+        "plane": "burrow",
+        "y": 0.8,
+        "spanM": 0.3
+      },
+      "stageNote": "2026-09-23: burrow window, hanging over the chamber's right roots (the network belongs ON the roots). Enlarged, not literal: spanM 0.30 m at 6x. Translucent hyphae cut out poorly, so Photoshop should switch this layer to Lighten/Screen."
     },
     {
       "id": "CR17",
