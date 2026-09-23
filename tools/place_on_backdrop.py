@@ -183,6 +183,15 @@ def main(argv=None) -> int:
         gy = float((org.get("stage") or {}).get("y", gy))
         ax, ay = round(W * fx), round(H * gy)
         subj = iso.resize((tw, th), Image.LANCZOS)
+        # Body language (Eric, 2026-09-23: "turn their bodies in ways that make them more engaging"). `stage.flip`
+        # mirrors a cutout so it faces the other way; `stage.rot` tilts it (PIL degrees, counter-clockwise +) — a
+        # nose-up lunge, a banking turn. Both happen before anything else so shadows, rim and layers follow the pose.
+        _st = org.get("stage") or {}
+        if _st.get("flip"):
+            subj = subj.transpose(Image.FLIP_LEFT_RIGHT)
+        if _st.get("rot"):
+            subj = subj.rotate(float(_st["rot"]), resample=Image.BICUBIC, expand=True)
+        tw, th = subj.size
         raw_subj = subj.copy()      # untinted, for the layered export
         treatment = "none"
 
